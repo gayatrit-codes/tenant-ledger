@@ -2,7 +2,7 @@ from datetime import date
 from decimal import Decimal, InvalidOperation
 
 CURRENCIES = {"INR", "USD", "EUR", "GBP"}
-TYPES = {"deposit", "withdrawal", "fee", "transfer"}
+TYPES = {"deposit", "withdrawal", "fee"}
 CORE = ["external_id", "client_ref", "type", "amount", "currency", "occurred_on"]
 
 class RowError(ValueError):
