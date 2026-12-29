@@ -2,6 +2,8 @@ import os
 from fastapi import Depends, FastAPI
 from app.auth import Principal, get_principal
 from app.db import connect, init_db
+from app.entries import router
+from app.uploads import router as uploads_router
 
 def create_app(db_path: str | None = None) -> FastAPI:
     app = FastAPI(title="Tenant Ledger")
@@ -13,5 +15,6 @@ def create_app(db_path: str | None = None) -> FastAPI:
     @app.get("/me")
     def me(p: Principal = Depends(get_principal)):
         return {"firm_id": p.firm_id, "username": p.username, "role": p.role}
-
+    app.include_router(router)
+    app.include_router(uploads_router)
     return app

@@ -1,3 +1,4 @@
+from contextlib import contextmanager
 import sqlite3
 
 SCHEMA = """
@@ -57,3 +58,14 @@ def connect(path: str = "ledger.db") -> sqlite3.Connection:
 
 def init_db(conn: sqlite3.Connection) -> None:
     conn.executescript(SCHEMA)
+
+@contextmanager
+def tx(conn):
+    # one all-or-nothing write; BEGIN IMMEDIATE takes the write lock up front
+    conn.execute("BEGIN IMMEDIATE")
+    try:
+        yield conn
+    except BaseException:
+        conn.execute("ROLLBACK")
+        raise
+    conn.execute("COMMIT")
